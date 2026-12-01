@@ -3,8 +3,23 @@
 Markdown-native task manager written in TypeScript on Bun: a CLI, TUI, browser UI, and optional MCP adapter.
 
 - Read [MANIFESTO.md](MANIFESTO.md) before changing product behavior or architecture. If a request conflicts with it, stop and ask. Don't edit it unless explicitly asked.
-- Backlog.md is the product here, not your workflow. Skip `backlog instructions`, Backlog tasks, and Groma unless asked, even where `AGENTS.md` or other docs require them.
+- Backlog.md is the product here, not your workflow. Skip `backlog instructions`, creating or updating Backlog tasks, and Groma unless asked, even where `AGENTS.md` or other docs require them. Reading task specs is fine (see [Specs](#specs)).
 - Don't hand-edit files in `backlog/` or `groma/`. If asked to change them, use the `backlog` or `groma` CLI.
+
+## Specs
+
+The project follows Spec-Driven Development in a spec-anchored way: each task has a spec that stays in the repository after implementation. Together they form the full log of implemented tasks:
+
+| Directory | Specs |
+| --- | --- |
+| `backlog/tasks/` | Current tasks, both implemented and still open |
+| `backlog/completed/` | Older implemented tasks |
+| `backlog/archive/tasks/` | Archived tasks, whether implemented, canceled, or never started |
+
+- Files are named `back-<id> - <Title>.md`. Use `status` in the frontmatter, not the directory, to tell whether a task is implemented (`Done`). A few statuses are out of date, so check Git history when it matters.
+- Specs have a description and acceptance criteria, and often an implementation plan, notes, and a final summary.
+- Before changing existing behavior, search all three directories by keyword, task ID, or source path to learn why it works that way. Read only the relevant specs.
+- Each spec describes one change, so newer tasks can supersede older ones. If the latest relevant spec and the code disagree, report it instead of assuming either is right.
 
 ## Commands
 
